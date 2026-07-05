@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duo Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Duo</h1>
+        <p class="status" id="statusText" aria-live="polite">Ready</p>
+      </div>
+      <div class="actions">
+        <button id="settingsBtn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="settingsPanel">
+          Settings
+        </button>
+        <button id="startBtn" class="btn btn-primary" type="button">Start</button>
+        <button id="stopBtn" class="btn btn-ghost" type="button" hidden>Stop</button>
+      </div>
+    </header>
+
+    <section class="settings" id="settingsPanel" hidden>
+      <div class="settings-inner">
+        <label class="field field-wide">
+          <span>Opening message</span>
+          <textarea id="seedInput" rows="2">What is the most interesting question humans have never answered?</textarea>
+        </label>
+        <div class="settings-row">
+          <label class="field">
+            <span>Bot A</span>
+            <input id="botAName" type="text" value="Alice" />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <select id="botAModel"></select>
+          </label>
+        </div>
+        <div class="settings-row">
+          <label class="field">
+            <span>Bot B</span>
+            <input id="botBName" type="text" value="Bob" />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <select id="botBModel"></select>
+          </label>
+        </div>
+        <label class="field field-narrow">
+          <span>Delay (sec)</span>
+          <input id="delayInput" type="number" min="0" step="0.5" value="0" />
+        </label>
+      </div>
+    </section>
+
+    <main class="feed" id="chatFeed" aria-label="Conversation">
+      <div class="empty" id="emptyState">
+        <p>Press Start to begin.</p>
+      </div>
+    </main>
+  </div>
+
+  <template id="messageTemplate">
+    <article class="msg">
+      <header class="msg-head">
+        <span class="msg-name"></span>
+        <span class="msg-model"></span>
+      </header>
+      <p class="msg-body"></p>
+    </article>
+  </template>
+
+  <template id="typingTemplate">
+    <div class="typing">
+      <span class="typing-text"></span>
+      <span class="typing-dots"><i></i><i></i><i></i></span>
+    </div>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
